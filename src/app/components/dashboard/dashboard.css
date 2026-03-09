@@ -1,0 +1,132 @@
+.bg-dark-custom {
+background: radial-gradient(circle at 50% 0%, #1a1f26 0%, #0b0e14 100%);
+min-height: 100vh;
+width: 100%;
+}
+
+.text-gradient {
+background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+background-clip: text;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+display: inline-block;
+}
+
+.card-glass {
+background: rgba(255, 255, 255, 0.03);
+border: 1px solid rgba(255, 255, 255, 0.1);
+backdrop-filter: blur(15px);
+-webkit-backdrop-filter: blur(15px);
+border-radius: 24px;
+transition: all 0.4s ease;
+}
+
+.card-glass:hover {
+transform: translateY(-10px);
+background: rgba(255, 255, 255, 0.06);
+border-color: rgba(79, 172, 254, 0.4);
+box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.text-success-custom {
+color: #00ffa3 !important;
+text-shadow: 0 0 15px rgba(0, 255, 163, 0.3);
+}
+
+.text-danger-custom {
+color: #ff4b5c !important;
+text-shadow: 0 0 15px rgba(255, 75, 92, 0.3);
+}
+
+.transition {
+transition: color 0.3s ease, transform 0.3s ease;
+}
+
+@keyframes pulse-green {
+0% { box-shadow: 0 0 0 0 rgba(0, 255, 163, 0.4); }
+70% { box-shadow: 0 0 0 10px rgba(0, 255, 163, 0); }
+100% { box-shadow: 0 0 0 0 rgba(0, 255, 163, 0); }
+}
+
+@keyframes pulse-red {
+0% { box-shadow: 0 0 0 0 rgba(255, 75, 92, 0.4); }
+70% { box-shadow: 0 0 0 10px rgba(255, 75, 92, 0); }
+100% { box-shadow: 0 0 0 0 rgba(255, 75, 92, 0); }
+}
+
+.up-animation {
+animation: pulse-green 0.5s ease-out;
+}
+
+.down-animation {
+animation: pulse-red 0.5s ease-out;
+}
+
+@keyframes flash-green {
+0% { border-color: rgba(0, 255, 163, 0.8); box-shadow: 0 0 15px rgba(0, 255, 163, 0.4); }
+100% { border-color: rgba(255, 255, 255, 0.1); box-shadow: none; }
+}
+
+@keyframes flash-red {
+0% { border-color: rgba(255, 75, 92, 0.8); box-shadow: 0 0 15px rgba(255, 75, 92, 0.4); }
+100% { border-color: rgba(255, 255, 255, 0.1); box-shadow: none; }
+}
+
+.flash-up {
+animation: flash-green 0.6s ease-out;
+}
+
+.flash-down {
+animation: flash-red 0.6s ease-out;
+}
+
+.skeleton {
+background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+background-size: 200% 100%;
+animation: loading 1.5s infinite;
+border-radius: 4px;
+display: inline-block;
+}
+
+@keyframes loading {
+0% { background-position: 200% 0; }
+100% { background-position: -200% 0; }
+}
+
+.skeleton-text {
+width: 120px;
+height: 2rem;
+}
+
+.skeleton-badge {
+width: 50px;
+height: 20px;
+border-radius: 20px;
+}
+
+.status-dot {
+height: 10px;
+width: 10px;
+border-radius: 50%;
+display: inline-block;
+margin-right: 8px;
+}
+
+.dot-online {
+background-color: #00ffa3;
+box-shadow: 0 0 10px #00ffa3;
+}
+
+.dot-offline {
+background-color: #ff4b5c;
+box-shadow: 0 0 10px #ff4b5c;
+}
+
+.card-glass {
+animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}

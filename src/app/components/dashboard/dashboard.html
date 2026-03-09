@@ -1,0 +1,54 @@
+<div class="bg-dark-custom text-white p-4">
+<div class="container mt-4">
+
+    <div class="text-center mb-5">
+    <h1 class="display-4 fw-bold text-gradient mb-0">CryptoDash</h1>
+    <div class="d-flex align-items-center justify-content-center mt-2">
+        <span class="status-dot" [ngClass]="isOnline ? 'dot-online' : 'dot-offline'"></span>
+        <p class="text-secondary small m-0 uppercase-tracking">
+        {{ isOnline ? 'Mercado en vivo' : 'Conectando...' }}
+        </p>
+    </div>
+    </div>
+
+    <div class="row justify-content-center mb-5">
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="input-group shadow-sm">
+        <input type="text" class="form-control bg-dark text-white border-secondary" [(ngModel)]="newAsset"
+            placeholder="Ej: solana, cardano..." (keyup.enter)="addCrypto()">
+        <button class="btn btn-primary px-4" (click)="addCrypto()">Añadir</button>
+        </div>
+    </div>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <div class="col-12 col-md-6 col-lg-4" *ngFor="let asset of assetList">
+        <div class="card-glass p-4 shadow-lg transition position-relative" [ngClass]="flashClasses[asset]">
+
+        <button class="btn-close btn-close-white position-absolute top-0 end-0 m-3 small"
+            (click)="removeCrypto(asset)" style="font-size: 0.6rem;"></button>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <span *ngIf="prices[asset]" class="badge rounded-pill bg-primary text-uppercase px-3">{{ asset }}</span>
+            <div *ngIf="!prices[asset]" class="skeleton skeleton-badge"></div>
+
+            <i class="bi bi-activity text-info fs-4"></i>
+        </div>
+
+        <h3 class="h6 text-uppercase text-muted fw-bold">{{ asset }}</h3>
+
+          <div *ngIf="prices[asset]">
+            <h2 [className]="getPriceClass(asset)" class="display-6 fw-bold mb-0">
+            ${{ prices[asset] | number:'1.2-4' }}
+            </h2>
+        </div>
+
+          <div *ngIf="!prices[asset]" class="py-2">
+            <div class="skeleton skeleton-text"></div>
+        </div>
+        </div>
+    </div>
+    </div>
+
+</div>
+</div>
